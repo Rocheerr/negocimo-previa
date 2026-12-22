@@ -261,8 +261,10 @@ footer p{font-size:14.5px;line-height:1.65;color:#b9bbc0}
 .compare-bar .btn{padding:10px 20px;font-size:14.5px}
 .compare-bar .clear-x{background:none;border:0;color:#fff;width:36px;height:36px;display:flex;align-items:center;justify-content:center}
 .mobile-bar{display:none}
-.back-top{display:none;position:fixed;right:22px;bottom:26px;z-index:54;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);
-  background:#fff;box-shadow:var(--shadow-sm);align-items:center;justify-content:center}
+.back-top{display:none;position:fixed;right:22px;bottom:26px;z-index:54;width:48px;height:48px;border-radius:50%;border:0;
+  background:var(--yellow,#f5c400);color:#111;box-shadow:0 8px 24px rgba(0,0,0,.28);align-items:center;justify-content:center;cursor:pointer;transition:background .18s,transform .12s}
+.back-top:hover{background:#ffd21f}
+.back-top:active{transform:scale(.96)}
 .back-top.show{display:flex;animation:menuIn .25s ease}
 .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,16px);z-index:90;background:var(--ink);color:#fff;
   padding:13px 20px;border-radius:999px;font-weight:600;font-size:14.5px;display:flex;gap:9px;align-items:center;
