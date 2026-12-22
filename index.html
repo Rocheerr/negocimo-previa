@@ -5,7 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <meta name="description" content="Negocimo Negócios Imobiliários em Itapetininga/SP — imóveis para comprar e alugar, avaliação, administração e financiamento. CRECI 55202 J." />
-<link rel="icon" href="data:," />
+<meta name="theme-color" content="#17181a" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317181a'/%3E%3Cpath d='M18 46V18h7l14 18V18h7v28h-7L25 28v18z' fill='%23f5c400'/%3E%3C/svg%3E" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Negocimo" />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:title" content="Negocimo — Imobiliária em Itapetininga/SP | Comprar e alugar" />
+<meta property="og:description" content="Imóveis para comprar e alugar em Itapetininga/SP, avaliação, administração e financiamento. CRECI 55202 J." />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Negocimo — Imobiliária em Itapetininga/SP" />
+<meta name="twitter:description" content="Imóveis para comprar e alugar em Itapetininga/SP. CRECI 55202 J." />
 <title>Negocimo — Imobiliária em Itapetininga/SP | Comprar e alugar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -252,6 +261,7 @@ footer p{font-size:14.5px;line-height:1.65;color:#b9bbc0}
 .compare-bar .btn{padding:10px 20px;font-size:14.5px}
 .compare-bar .clear-x{background:none;border:0;color:#fff;width:36px;height:36px;display:flex;align-items:center;justify-content:center}
 .mobile-bar{display:none}
+.wa-float{display:none}
 .back-top{display:none;position:fixed;right:22px;bottom:26px;z-index:54;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);
   background:#fff;box-shadow:var(--shadow-sm);align-items:center;justify-content:center}
 .back-top.show{display:flex;animation:menuIn .25s ease}
@@ -481,6 +491,12 @@ footer p{font-size:14.5px;line-height:1.65;color:#b9bbc0}
   .mobile-bar .mb-wa{background:var(--green);color:#fff}
   .compare-bar{bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .back-top,.back-top.show{display:none}
+  .wa-float{position:fixed;right:16px;z-index:57;width:56px;height:56px;border-radius:50%;background:var(--green);color:#fff;
+    align-items:center;justify-content:center;box-shadow:var(--shadow);text-decoration:none;
+    bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transition:bottom .25s ease}
+  .wa-float .ic{width:28px;height:28px}
+  .wa-float.show{display:flex;animation:menuIn .25s ease}
+  .wa-float.above-compare{bottom:calc(152px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .toast{bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .footer-grid{grid-template-columns:1fr;gap:28px}
 }
@@ -770,6 +786,8 @@ a.contact-card:hover{border-color:#c9c9c2;box-shadow:var(--shadow-sm)}
   <a href="#/buscar"><svg class="ic"><use href="#i-search"/></svg>Buscar</a>
 </nav>
 
+<a class="wa-float" id="waFloat" href="https://wa.me/5515996567905?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Negocimo%20e%20quero%20atendimento." target="_blank" rel="noopener" aria-label="Falar com a Negocimo no WhatsApp"><svg class="ic fill"><use href="#i-wa"/></svg></a>
+
 <button class="back-top" id="backTop" aria-label="Voltar ao topo"><svg class="ic"><use href="#i-chev-u"/></svg></button>
 <div class="toast" id="toast" role="status"><svg class="ic"><use href="#i-check"/></svg><span id="toastText"></span></div>
 
@@ -1012,6 +1030,21 @@ function waImovel(im,acao){
 
 /* ================= Estado / utilidades ================= */
 var state = { favs:{}, compare:[], photoIdx:{} };
+var LS_KEY = "negocimo-previa-v1";
+function loadState(){
+  try{
+    var raw = localStorage.getItem(LS_KEY); if(!raw) return;
+    var data = JSON.parse(raw); if(!data || typeof data!=="object") return;
+    if(Array.isArray(data.favs)) data.favs.forEach(function(c){ if(byCod(+c)) state.favs[+c]=true; });
+    if(Array.isArray(data.compare)) data.compare.forEach(function(c){
+      c=+c; if(byCod(c) && state.compare.indexOf(c)<0 && state.compare.length<3) state.compare.push(c);
+    });
+  }catch(e){}
+}
+function saveState(){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify({favs:Object.keys(state.favs).map(Number), compare:state.compare})); }catch(e){}
+}
+loadState();
 var $ = function(id){ return document.getElementById(id); };
 var app = $("app");
 var currentRoute = { name:"home", key:"/" };
@@ -1056,8 +1089,12 @@ function copyText(text,msg){
 }
 function setMeta(title,desc){
   document.title = title;
-  var m = document.querySelector('meta[name="description"]');
-  if(m && desc) m.setAttribute("content",desc);
+  function set(sel,val){ var el=document.querySelector(sel); if(el&&val) el.setAttribute("content",val); }
+  set('meta[name="description"]',desc);
+  set('meta[property="og:title"]',title);
+  set('meta[property="og:description"]',desc);
+  set('meta[name="twitter:title"]',title);
+  set('meta[name="twitter:description"]',desc);
 }
 function breadcrumb(items){
   return '<nav class="breadcrumb" aria-label="Você está aqui">' + items.map(function(it,i){
@@ -1853,6 +1890,12 @@ function viewContato(){
   +'</div></div></div></section>';
   bindMessageForm("ctForm",function(){ return $("ctFormInterest").value; });
 }
+function favWaLink(list){
+  var linhas=list.map(function(im){
+    return "• Cód. "+im.cod+" — "+im.title+" ("+im.bairro+") — "+priceText(im)+" — "+im.url;
+  });
+  return waLink("Olá! Separei estes imóveis favoritos no site da Negocimo e quero mais informações:\n"+linhas.join("\n"));
+}
 function viewFavoritos(){
   setMeta("Meus favoritos | Negocimo","Imóveis que você favoritou na Negocimo.");
   var list=IMOVEIS.filter(function(im){ return state.favs[im.cod]; });
@@ -1861,6 +1904,7 @@ function viewFavoritos(){
   +breadcrumb([["Início","#/"],["Meus favoritos"]])
   +'<div class="page-head"><div><p class="kicker">Sua seleção</p><h1>Meus favoritos</h1>'
   +'<p class="results-count">'+(list.length?list.length+(list.length===1?" imóvel favoritado.":" imóveis favoritados."):"Nenhum imóvel favoritado ainda.")+'</p></div>'
+  +(list.length?'<a class="btn btn-yellow" target="_blank" rel="noopener" href="'+favWaLink(list)+'">'+icon("wa","fill")+'Enviar favoritos pelo WhatsApp</a>':"")
   +(list.length>=2?'<a class="btn btn-black" href="#/comparar">Comparar favoritos</a>':"")
   +'</div>'
   +gridHtml(list,emptySearchHtml(true))
@@ -1921,6 +1965,12 @@ function view404(){
 
 
 /* ================= Comparar (barra) / favoritos ================= */
+function updateWaFloat(){
+  var el=$("waFloat"); if(!el) return;
+  var show=window.scrollY>320 && currentRoute.name!=="imovel";
+  el.classList.toggle("show",show);
+  el.classList.toggle("above-compare",state.compare.length>0 && currentRoute.name!=="comparar");
+}
 function updateCompareBar(){
   var bar=$("compareBar"), n=state.compare.length;
   var show=n>0 && currentRoute.name!=="comparar";
@@ -1929,9 +1979,10 @@ function updateCompareBar(){
   var btn=$("openCompare");
   btn.style.opacity=n<2?".55":"1";
   btn.setAttribute("aria-disabled",n<2?"true":"false");
+  updateWaFloat();
 }
 $("clearCompare").addEventListener("click",function(){
-  state.compare=[];
+  state.compare=[]; saveState();
   document.querySelectorAll("[data-compare]").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
   updateCompareBar();
   if(currentRoute.name==="comparar") renderRoute(true);
@@ -1960,7 +2011,7 @@ document.addEventListener("click",function(e){
       var span=b.querySelector("span");
       if(span) span.textContent=state.favs[cod]?"Favoritado":"Favorito";
     });
-    updateFavCount();
+    saveState(); updateFavCount();
     if(currentRoute.name==="favoritos") renderRoute(true);
     return;
   }
@@ -1975,7 +2026,7 @@ document.addEventListener("click",function(e){
     document.querySelectorAll('[data-compare="'+c+'"]').forEach(function(b){
       b.setAttribute("aria-pressed",state.compare.indexOf(c)>=0);
     });
-    updateCompareBar();
+    saveState(); updateCompareBar();
     if(currentRoute.name==="comparar") renderRoute(true);
     return;
   }
@@ -2014,6 +2065,7 @@ window.addEventListener("scroll",function(){
   else if(y<lastY-4 || y<=160) header.classList.remove("hidden");
   lastY=y;
   $("backTop").classList.toggle("show",y>700);
+  updateWaFloat();
 },{passive:true});
 $("backTop").addEventListener("click",function(){ window.scrollTo({top:0,behavior:"smooth"}); });
 window.addEventListener("resize",moveThumb);
@@ -2094,6 +2146,15 @@ function renderRoute(keepScroll){
   });
   updateCompareBar();
   updateFavCount();
+  var waMsgs={comprar:"Olá! Vim pelo site da Negocimo e procuro um imóvel para comprar. Pode me ajudar?",
+    alugar:"Olá! Vim pelo site da Negocimo e procuro um imóvel para alugar. Pode me ajudar?",
+    anunciar:"Olá! Quero anunciar meu imóvel com a Negocimo. Como funciona?",
+    avaliacao:"Olá! Quero uma avaliação do meu imóvel com a Negocimo.",
+    administracao:"Olá! Quero falar sobre administração e locação do meu imóvel.",
+    financiamento:"Olá! Quero simular um financiamento de imóvel com a Negocimo.",
+    favoritos:"Olá! Separei imóveis favoritos no site da Negocimo e quero mais informações."};
+  $("waFloat").href=waLink(waMsgs[name]||"Olá! Vim pelo site da Negocimo e quero atendimento.");
+  updateWaFloat();
   var de=document.documentElement;
   de.style.scrollBehavior="auto";
   window.scrollTo({top:restoreY,left:0,behavior:"instant"});
