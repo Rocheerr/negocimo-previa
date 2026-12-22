@@ -489,7 +489,12 @@ footer p{font-size:14.5px;line-height:1.65;color:#b9bbc0}
   .mobile-bar .ic{width:21px;height:21px}
   .mobile-bar .mb-wa{background:var(--green);color:#fff}
   .compare-bar{bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  .back-top,.back-top.show{display:none}
+  /* Voltar ao topo visível no celular: acima da barra inferior, sobe com comparar */
+  .back-top{right:16px;bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:56;width:48px;height:48px;border:0;background:var(--yellow,#f5c518);color:#111;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+  .back-top.show{display:flex}
+  body.no-mobile-bar .back-top{bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body.has-compare .back-top{bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body.no-mobile-bar.has-compare .back-top{bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
           .toast{bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .footer-grid{grid-template-columns:1fr;gap:28px}
 }
@@ -855,7 +860,7 @@ a.contact-card:hover{border-color:#c9c9c2;box-shadow:var(--shadow-sm)}
 </nav>
 
 
-<button class="back-top" id="backTop" aria-label="Voltar ao topo"><svg class="ic"><use href="#i-chev-u"/></svg></button>
+<button class="back-top" id="backTop" data-back-top="mobile-visible" aria-label="Voltar ao topo"><svg class="ic"><use href="#i-chev-u"/></svg></button>
 <div class="toast" id="toast" role="status"><svg class="ic"><use href="#i-check"/></svg><span id="toastText"></span></div>
 
 <div class="tour" id="tour" role="dialog" aria-modal="true" aria-label="Tour em fotos do imóvel em tela cheia" hidden>
@@ -2127,7 +2132,7 @@ window.addEventListener("scroll",function(){
   lastY=y;
   $("backTop").classList.toggle("show",y>700);
 },{passive:true});
-$("backTop").addEventListener("click",function(){ window.scrollTo({top:0,behavior:"smooth"}); });
+$("backTop").addEventListener("click",function(){ var rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches; window.scrollTo({top:0,behavior:rm?"auto":"smooth"}); });
 window.addEventListener("resize",moveThumb);
 
 document.addEventListener("keydown",function(e){
