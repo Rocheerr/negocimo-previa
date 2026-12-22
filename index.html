@@ -261,7 +261,6 @@ footer p{font-size:14.5px;line-height:1.65;color:#b9bbc0}
 .compare-bar .btn{padding:10px 20px;font-size:14.5px}
 .compare-bar .clear-x{background:none;border:0;color:#fff;width:36px;height:36px;display:flex;align-items:center;justify-content:center}
 .mobile-bar{display:none}
-.wa-float{display:none}
 .back-top{display:none;position:fixed;right:22px;bottom:26px;z-index:54;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);
   background:#fff;box-shadow:var(--shadow-sm);align-items:center;justify-content:center}
 .back-top.show{display:flex;animation:menuIn .25s ease}
@@ -491,13 +490,7 @@ footer p{font-size:14.5px;line-height:1.65;color:#b9bbc0}
   .mobile-bar .mb-wa{background:var(--green);color:#fff}
   .compare-bar{bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .back-top,.back-top.show{display:none}
-  .wa-float{position:fixed;right:16px;z-index:57;width:56px;height:56px;border-radius:50%;background:var(--green);color:#fff;
-    align-items:center;justify-content:center;box-shadow:var(--shadow);text-decoration:none;
-    bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transition:bottom .25s ease}
-  .wa-float .ic{width:28px;height:28px}
-  .wa-float.show{display:flex;animation:menuIn .25s ease}
-  .wa-float.above-compare{bottom:calc(152px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  .toast{bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+          .toast{bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .footer-grid{grid-template-columns:1fr;gap:28px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -575,7 +568,10 @@ a.badge-dark:hover{background:#000}
 .msg-form textarea:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 3px rgba(245,196,0,.45)}
 .form-note{font-size:13px;color:var(--muted);line-height:1.55;margin-top:12px}
 /* Serviços */
-.service-layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:42px;align-items:start}
+.service-layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-areas:"main aside" "others aside";gap:20px 42px;align-items:start}
+.service-main{grid-area:main;min-width:0}
+.service-others{grid-area:others;min-width:0}
+.service-layout .prop-aside{grid-area:aside}
 .service-icon.big{width:58px;height:58px;border-radius:16px;margin-bottom:18px}
 .service-icon.big .ic{width:28px;height:28px}
 .check-list{list-style:none;padding:0;margin:26px 0;display:grid;gap:13px}
@@ -587,12 +583,12 @@ a.badge-dark:hover{background:#000}
 @media(max-width:1180px){ nav.main a{padding:10px 9px;font-size:14.5px} }
 @media(max-width:1020px){
   .prop-grid{grid-template-columns:minmax(0,1fr) 320px}
-  .service-layout{grid-template-columns:minmax(0,1fr) 340px;gap:28px}
+  .service-layout{grid-template-columns:minmax(0,1fr) 340px;gap:16px 28px}
 }
 @media(max-width:860px){
   .prop-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"gal" "aside" "det"}
   .prop-aside{position:static}
-  .service-layout{grid-template-columns:minmax(0,1fr)}
+  .service-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"main" "aside" "others"}
   .path-grid{grid-template-columns:1fr}
   .path-card{min-height:122px}
   .prop-gallery img.main{aspect-ratio:4/3}
@@ -617,6 +613,78 @@ a.contact-card:hover{border-color:#c9c9c2;box-shadow:var(--shadow-sm)}
 .extra-service:hover{border-color:#c9c9c2;box-shadow:var(--shadow-sm)}
 .extra-service .ic{width:18px;height:18px;color:var(--yellow-dark);flex:0 0 auto}
 @media(max-width:760px){ .page h1{font-size:clamp(25px,7.2vw,32px);line-height:1.15;overflow-wrap:break-word} .service-layout h1{max-width:100%} }
+
+/* ---------- Passada mobile: um WhatsApp por tela (só celular) ---------- */
+@media(max-width:760px){
+  /* Chrome duplicado fora: flutuante removido, cabeçalho e menu sem WhatsApp */
+  .header-wa,.mobile-menu .mm-wa{display:none!important}
+  /* WhatsApp de conteúdo fora; número vira texto */
+  .card-actions .btn-wa,.compare-col .btn-wa{display:none!important}
+  .wa-as-text{pointer-events:none;text-decoration:none!important;color:inherit!important;font-weight:600}
+  .contact-card-wa{pointer-events:none}
+  .empty .btn-wa,.services-extra .wa-inline{display:none!important}
+  .extra-service{pointer-events:none}
+  .extra-service .ic{display:none}
+  /* Imóvel: formulário é o único WhatsApp da página */
+  .aside-actions .btn-wa,.aside-agendar{display:none!important}
+  /* Tour/vídeo: um único Agendar visita */
+  #tourWa,#tourEndWa,#vtourWa,#vtourErrorWa{display:none!important}
+  /* Barra inferior some em formulário/simulador/favoritos: fica o botão da página */
+  body.no-mobile-bar .mobile-bar{display:none!important}
+  body.no-mobile-bar{padding-bottom:calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body.no-mobile-bar .compare-bar{bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body.has-compare{padding-bottom:calc(168px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body.no-mobile-bar.has-compare{padding-bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .compare-bar{bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-width:calc(100vw - 24px)}
+  .compare-bar span{overflow:hidden;text-overflow:ellipsis}
+  .compare-bar .btn{min-height:44px}
+  .compare-bar .clear-x{width:44px;height:44px;flex:none}
+  /* Toque mínimo 44px */
+  .btn,.chip,.tool-btn,.link-chips a,.tabs button,.more-toggle,.clear-btn,.badge-yellow,
+  .breadcrumb a,.detail-links a,.detail-links button,.extra-service,.service .cta{min-height:44px}
+  .chip,.tool-btn,.link-chips a,.breadcrumb a,.detail-links a,.detail-links button{display:inline-flex;align-items:center}
+  .fav-btn,.card-nav,.gal-nav{width:44px;height:44px}
+  .compare-pill{min-height:44px;padding-inline:16px}
+  .badge-video{min-height:44px;top:60px}
+  .tour-icon-btn{width:52px;min-height:52px}
+  .gal-thumbs button{min-height:44px}
+  .tour-nav,.tour-close{width:48px;height:48px}
+  footer a,footer button,.footer-locs a{display:inline-flex;align-items:center;min-height:44px}
+  .mobile-menu a,.mobile-menu button{min-height:52px}
+  /* Campos 16px: sem zoom automático no iPhone */
+  .field input,.field select,.field textarea,.sort-box select,
+  .form-card textarea,.msg-form textarea{font-size:16px}
+  .field input,.field select{height:52px}
+  /* Hero/busca compactos */
+  .hero{padding:calc(var(--header-h) + 22px) 0 30px}
+  .hero h1{font-size:34px;margin-top:14px}
+  .hero-sub{font-size:15.5px;margin-top:10px}
+  .hero-chip{font-size:12px;padding:6px 11px}
+  .search-card{margin-top:20px;padding:14px;border-radius:16px}
+  .search-grid{gap:10px;margin-top:12px}
+  .tabs{display:flex;width:100%}
+  .tabs button{flex:1;padding:10px 8px}
+  .more-filters{margin-top:8px;gap:8px}
+  .hero-trust{margin-top:16px;gap:8px 16px;font-size:13px}
+  .results{padding:36px 0 48px}
+  .services,.finance,.contact{padding:44px 0}
+  .page{padding-bottom:48px}
+  /* Formulário antes de Outros serviços; botões largura total */
+  .service-layout{display:flex;flex-direction:column;gap:30px}
+  .service-layout .service-main{order:1}
+  .service-layout .prop-aside{order:2;width:100%}
+  .service-layout .service-others{order:3;width:100%}
+  .form-actions{flex-direction:column}
+  .form-actions .btn{width:100%;min-width:0;min-height:52px}
+  .page-head .btn{width:100%}
+  .calc .btn-wa{width:100%;min-height:52px}
+  /* Contador da galeria sem sobrepor o tour */
+  .gal-count{top:12px;right:12px;bottom:auto}
+  .gal-tour{max-width:calc(100% - 28px);min-height:48px}
+  .photo-count{top:12px;bottom:auto}
+  /* Respiro no fim */
+  footer{padding-bottom:calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
 
 </style>
 </head>
@@ -750,7 +818,7 @@ a.contact-card:hover{border-color:#c9c9c2;box-shadow:var(--shadow-sm)}
         <h3>Contato</h3>
         <ul>
           <li><a href="#/contato">Fale conosco</a></li>
-          <li><a href="https://wa.me/5515996567905" target="_blank" rel="noopener">WhatsApp (15) 99656-7905</a></li>
+          <li><a class="wa-as-text" href="https://wa.me/5515996567905" target="_blank" rel="noopener">WhatsApp (15) 99656-7905</a></li>
           <li><a href="tel:+551533730359">Fixo (15) 3373-0359</a></li>
           <li><a href="mailto:contato@negocimo.com.br">contato@negocimo.com.br</a></li>
           <li><a href="https://www.google.com/maps/dir/?api=1&destination=-23.57829,-48.02775" target="_blank" rel="noopener">Como chegar</a></li>
@@ -780,13 +848,12 @@ a.contact-card:hover{border-color:#c9c9c2;box-shadow:var(--shadow-sm)}
   <button class="clear-x" type="button" id="clearCompare" aria-label="Limpar comparação"><svg class="ic"><use href="#i-x"/></svg></button>
 </div>
 
-<nav class="mobile-bar" aria-label="Ações rápidas">
+<nav class="mobile-bar" id="mobileBar" aria-label="Ações rápidas" data-wa-policy="single-mobile">
   <a href="tel:+551533730359"><svg class="ic"><use href="#i-phone"/></svg>Ligar</a>
-  <a class="mb-wa" href="https://wa.me/5515996567905?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Negocimo%20e%20quero%20atendimento." target="_blank" rel="noopener"><svg class="ic fill"><use href="#i-wa"/></svg>WhatsApp</a>
+  <a class="mb-wa" id="mbWa" href="https://wa.me/5515996567905?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Negocimo%20e%20quero%20atendimento." target="_blank" rel="noopener"><svg class="ic fill"><use href="#i-wa"/></svg>WhatsApp</a>
   <a href="#/buscar"><svg class="ic"><use href="#i-search"/></svg>Buscar</a>
 </nav>
 
-<a class="wa-float" id="waFloat" href="https://wa.me/5515996567905?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Negocimo%20e%20quero%20atendimento." target="_blank" rel="noopener" aria-label="Falar com a Negocimo no WhatsApp"><svg class="ic fill"><use href="#i-wa"/></svg></a>
 
 <button class="back-top" id="backTop" aria-label="Voltar ao topo"><svg class="ic"><use href="#i-chev-u"/></svg></button>
 <div class="toast" id="toast" role="status"><svg class="ic"><use href="#i-check"/></svg><span id="toastText"></span></div>
@@ -1462,7 +1529,7 @@ function trustListHtml(){
   return '<div class="trust-list">'
   +'<div class="trust-item">'+icon("shield")+'<div><h3>CRECI 55202 J</h3><p>Negocimo Negócios Imobiliários Ltda., registrada no CRECI. Você negocia com empresa identificada, não com anúncio solto.</p></div></div>'
   +'<div class="trust-item">'+icon("pin")+'<div><h3>Atendimento em Itapetininga/SP</h3><p>Rua Benedito Máximo Camargo, 36, Vila Macia — CEP 18213-120. <a href="https://www.google.com/maps/dir/?api=1&destination=-23.57829,-48.02775" target="_blank" rel="noopener">Traçar rota</a></p></div></div>'
-  +'<div class="trust-item">'+icon("wa","fill")+'<div><h3>Fale direto com a equipe</h3><p>WhatsApp <a href="https://wa.me/5515996567905" target="_blank" rel="noopener">(15) 99656-7905</a> · Fixo <a href="tel:+551533730359">(15) 3373-0359</a><br>E-mail <a href="mailto:contato@negocimo.com.br">contato@negocimo.com.br</a></p></div></div>'
+  +'<div class="trust-item">'+icon("wa","fill")+'<div><h3>Fale direto com a equipe</h3><p>WhatsApp <a class="wa-as-text" href="https://wa.me/5515996567905" target="_blank" rel="noopener">(15) 99656-7905</a> · Fixo <a href="tel:+551533730359">(15) 3373-0359</a><br>E-mail <a href="mailto:contato@negocimo.com.br">contato@negocimo.com.br</a></p></div></div>'
   +'<div class="trust-item">'+icon("clip")+'<div><h3>Do anúncio ao contrato</h3><p>Venda, locação, avaliação com laudo, vistorias e regularização documental no mesmo lugar.</p></div></div>'
   +'</div>';
 }
@@ -1681,7 +1748,7 @@ function viewProperty(im){
   +'</div>'
   +'<button class="btn btn-yellow aside-tour" type="button" id="asideTour">'+(im.video?icon("play","fill")+'Visita animada com IA das fotos reais':icon("images")+'Tour em fotos')+'</button>'
   +(im.video?'<button class="btn btn-ghost aside-tour" type="button" id="asidePhotoTour">'+icon("images")+'Tour em fotos</button>':"")
-  +'<a class="btn btn-black aside-tour" href="'+waImovel(im,"Quero agendar uma visita presencial. Quais horários estão disponíveis?")+'" target="_blank" rel="noopener">'+icon("cal")+'Agendar visita</a>'
+  +'<a class="btn btn-black aside-tour aside-agendar" href="'+waImovel(im,"Quero agendar uma visita presencial. Quais horários estão disponíveis?")+'" target="_blank" rel="noopener">'+icon("cal")+'Agendar visita</a>'
   +(im.mode==="comprar"&&im.price?'<a class="btn btn-ghost aside-tour" href="#/financiamento?valor='+im.price+'">'+icon("chart")+'Simular financiamento</a>':"")
   +'<div class="form-card aside-form"><h2>Entre em contato</h2><p>Escreva para nossa equipe sobre o imóvel cód. '+im.cod+'.</p>'
   +messageFormHtml("propForm","Imóvel cód. "+im.cod+" — "+im.title,"Ex.: tenho interesse neste imóvel. Podemos agendar uma visita?")
@@ -1772,16 +1839,16 @@ function viewService(key){
   app.innerHTML =
   '<section class="page"><div class="wrap">'
   +breadcrumb([["Início","#/"],["Serviços","#/servicos"],[s.title]])
-  +'<div class="service-layout"><div>'
+  +'<div class="service-layout"><div class="service-main">'
   +'<span class="service-icon big">'+icon(s.icon)+'</span>'
   +'<h1>'+s.title+'</h1><p class="section-sub">'+s.intro+'</p>'
   +'<ul class="check-list">'+s.points.map(function(pt){ return '<li>'+icon("check")+'<span>'+pt+'</span></li>'; }).join("")+'</ul>'
   +'<p class="services-extra"><strong>Também fazemos:</strong> vistorias de imóveis, vistoria predial, regularização documental, desmembramento e unificação de áreas e assessoria em loteamentos.</p>'
-  +'<h3 class="sub-title">Outros serviços</h3>'+servicesGridHtml("#/"+key)
   +'</div>'
   +'<aside class="prop-aside"><div class="form-card aside-form"><h2>Fale com a equipe</h2><p>Monte sua mensagem e envie pelo WhatsApp.</p>'
   +messageFormHtml("svcForm",s.interest,s.placeholder)
   +'</div></aside>'
+  +'<div class="service-others"><h3 class="sub-title" style="margin-top:0">Outros serviços</h3>'+servicesGridHtml("#/"+key)+'</div>'
   +'</div></div></section>';
   bindMessageForm("svcForm",s.interest);
 }
@@ -1797,7 +1864,7 @@ function viewServicos(){
   +'<div class="extra-services">'+["Vistoria de imóvel","Vistoria predial","Regularização documental","Desmembramento e unificação de áreas","Assessoria em loteamentos"].map(function(nome){
       return '<a class="extra-service" href="'+waLink("Olá! Quero saber mais sobre: "+nome.toLowerCase()+".")+'" target="_blank" rel="noopener"><span>'+nome+'</span>'+icon("wa","fill")+'</a>';
     }).join("")+'</div>'
-  +'<p class="services-extra">Não achou o que procura? <a href="#/contato">Fale com a equipe pelo contato</a> ou <a href="'+waLink("Olá! Vim pelo site da Negocimo e quero atendimento.")+'" target="_blank" rel="noopener">chame no WhatsApp</a>.</p>'
+  +'<p class="services-extra">Não achou o que procura? <a href="#/contato">Fale com a equipe pelo contato</a> ou <a class="wa-inline" href="'+waLink("Olá! Vim pelo site da Negocimo e quero atendimento.")+'" target="_blank" rel="noopener">chame no WhatsApp</a>.</p>'
   +'</div></section>';
 }
 function viewFinanciamento(rawParams){
@@ -1852,7 +1919,7 @@ function viewFinanciamento(rawParams){
 function contactCardsHtml(){
   return '<div class="contact-cards">'
   +'<a class="contact-card" href="https://www.google.com/maps/dir/?api=1&destination=-23.57829,-48.02775" target="_blank" rel="noopener">'+icon("pin")+'<div><h3>Endereço</h3><p>Rua Benedito Máximo Camargo, 36, Vila Macia<br>Itapetininga/SP — CEP 18213-120<br><strong>Como chegar</strong></p></div></a>'
-  +'<a class="contact-card" href="https://wa.me/5515996567905" target="_blank" rel="noopener">'+icon("phone")+'<div><h3>Telefones</h3><p><strong>WhatsApp (15) 99656-7905</strong><br>Fixo (15) 3373-0359</p></div></a>'
+  +'<a class="contact-card contact-card-wa" href="https://wa.me/5515996567905" target="_blank" rel="noopener">'+icon("phone")+'<div><h3>Telefones</h3><p><strong>WhatsApp (15) 99656-7905</strong><br>Fixo (15) 3373-0359</p></div></a>'
   +'<a class="contact-card" href="mailto:contato@negocimo.com.br">'+icon("mail")+'<div><h3>E-mail</h3><p><strong>contato@negocimo.com.br</strong></p></div></a>'
   +'<a class="contact-card" href="#/sobre">'+icon("shield")+'<div><h3>Registro</h3><p>Negocimo Negócios Imobiliários Ltda.<br>CRECI 55202 J<br><strong>Conheça a Negocimo</strong></p></div></a>'
   +'</div>';
@@ -1965,21 +2032,15 @@ function view404(){
 
 
 /* ================= Comparar (barra) / favoritos ================= */
-function updateWaFloat(){
-  var el=$("waFloat"); if(!el) return;
-  var show=window.scrollY>320 && currentRoute.name!=="imovel";
-  el.classList.toggle("show",show);
-  el.classList.toggle("above-compare",state.compare.length>0 && currentRoute.name!=="comparar");
-}
 function updateCompareBar(){
   var bar=$("compareBar"), n=state.compare.length;
   var show=n>0 && currentRoute.name!=="comparar";
   bar.classList.toggle("show",show);
+  document.body.classList.toggle("has-compare",show);
   $("compareBarText").textContent=n===1?"1 imóvel selecionado":n+" imóveis selecionados";
   var btn=$("openCompare");
   btn.style.opacity=n<2?".55":"1";
   btn.setAttribute("aria-disabled",n<2?"true":"false");
-  updateWaFloat();
 }
 $("clearCompare").addEventListener("click",function(){
   state.compare=[]; saveState();
@@ -2065,7 +2126,6 @@ window.addEventListener("scroll",function(){
   else if(y<lastY-4 || y<=160) header.classList.remove("hidden");
   lastY=y;
   $("backTop").classList.toggle("show",y>700);
-  updateWaFloat();
 },{passive:true});
 $("backTop").addEventListener("click",function(){ window.scrollTo({top:0,behavior:"smooth"}); });
 window.addEventListener("resize",moveThumb);
@@ -2148,13 +2208,13 @@ function renderRoute(keepScroll){
   updateFavCount();
   var waMsgs={comprar:"Olá! Vim pelo site da Negocimo e procuro um imóvel para comprar. Pode me ajudar?",
     alugar:"Olá! Vim pelo site da Negocimo e procuro um imóvel para alugar. Pode me ajudar?",
-    anunciar:"Olá! Quero anunciar meu imóvel com a Negocimo. Como funciona?",
-    avaliacao:"Olá! Quero uma avaliação do meu imóvel com a Negocimo.",
-    administracao:"Olá! Quero falar sobre administração e locação do meu imóvel.",
-    financiamento:"Olá! Quero simular um financiamento de imóvel com a Negocimo.",
-    favoritos:"Olá! Separei imóveis favoritos no site da Negocimo e quero mais informações."};
-  $("waFloat").href=waLink(waMsgs[name]||"Olá! Vim pelo site da Negocimo e quero atendimento.");
-  updateWaFloat();
+    buscar:"Olá! Vim pelo site da Negocimo e procuro um imóvel. Pode me ajudar?",
+    servicos:"Olá! Vim pelo site da Negocimo e quero saber mais sobre os serviços.",
+    sobre:"Olá! Vim pelo site da Negocimo e quero atendimento.",
+    comparar:"Olá! Estou comparando imóveis no site da Negocimo e quero mais informações."};
+  $("mbWa").href=waLink(waMsgs[name]||"Olá! Vim pelo site da Negocimo e quero atendimento.");
+  var noBar={anunciar:1,avaliacao:1,administracao:1,contato:1,financiamento:1,favoritos:1,imovel:1};
+  document.body.classList.toggle("no-mobile-bar",!!noBar[name]);
   var de=document.documentElement;
   de.style.scrollBehavior="auto";
   window.scrollTo({top:restoreY,left:0,behavior:"instant"});
